@@ -1,0 +1,25 @@
+// Last updated: 19/12/2026, 22:13:54
+class KthLargest {
+    PriorityQueue<Integer> pq = new PriorityQueue<>();
+    int k;
+    public KthLargest(int k, int[] nums) {
+        this.k = k;
+        for(int ele: nums) {
+            if(pq.size() <k){
+                pq.add(ele);
+            } else if (ele>pq.peek()) {
+                pq.poll();
+                pq.add(ele);
+            }
+        }
+    }
+    public int add(int val) {
+        if(pq.size() <k) 
+        pq.add(val);
+        else if(val > pq.peek()) {
+            pq.poll();
+            pq.add(val);
+        }
+        return pq.peek();
+    }
+}
