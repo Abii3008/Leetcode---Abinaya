@@ -1,0 +1,37 @@
+// Last updated: 19/12/2026, 22:16:07
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public List<String> binaryTreePaths(TreeNode root) {
+        List<String> ans = new ArrayList<>();
+        path(root, "", ans);
+        return ans;
+    }
+    void path(TreeNode root, String s, List<String> ans) {
+        if (root == null)
+            return;
+        if (s.equals(""))
+            s = "" + root.val;
+        else
+            s = s + "->" + root.val;
+        if (root.left == null && root.right == null) {
+            ans.add(s);
+            return;
+        }
+        path(root.left, s, ans);
+        path(root.right, s, ans);
+    }
+}
